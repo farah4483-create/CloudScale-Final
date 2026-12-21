@@ -1,0 +1,290 @@
+
+/* CloudScale - Orange Innovation Theme */
+
+:root {
+    --background: #171717;
+    --surface: #292524;
+    --primary: #FB923C;
+    --muted: #A8A29E;
+    --text: #FFF7ED;
+}
+
+/* General Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: var(--background);
+    border-bottom: 1px solid rgba(251, 146, 60, 0.2);
+}
+
+header h2 {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+header span {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Hero Section */
+
+.hero {
+    position: relative;
+    min-height: 440px;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at top,
+        #51301C 0%,
+        #292524 35%,
+        #171717 75%
+    );
+}
+
+.hero::before {
+    content: "CLOUD COMPUTING & DEVOPS";
+    display: inline-block;
+    color: var(--primary);
+    border: 1px solid rgba(251, 146, 60, 0.4);
+    background: rgba(251, 146, 60, 0.08);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(
+        90deg,
+        #FFF7ED,
+        #FB923C
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fadeUp 0.8s ease;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    margin-bottom: 12px;
+    animation: fadeUp 1s ease;
+}
+
+.hero p:last-child {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* Technologies Section */
+
+.technologies {
+    padding: 65px 8% 90px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.technologies h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 45px;
+}
+
+.technologies h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 10px;
+    margin: 15px auto 0;
+}
+
+/* Technology Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(190px, 1fr)
+    );
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        #302A26,
+        var(--surface)
+    );
+    border: 1px solid rgba(251, 146, 60, 0.15);
+    border-radius: 18px;
+    padding: 35px 20px;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    animation: fadeUp 1s ease;
+}
+
+.card::before {
+    content: "01";
+    color: var(--primary);
+    background: rgba(251, 146, 60, 0.1);
+    border: 1px solid rgba(251, 146, 60, 0.2);
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.card:nth-child(2)::before {
+    content: "02";
+}
+
+.card:nth-child(3)::before {
+    content: "03";
+}
+
+.card:nth-child(4)::before {
+    content: "04";
+}
+
+.card:nth-child(5)::before {
+    content: "05";
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(251, 146, 60, 0.12);
+    color: var(--primary);
+}
+
+/* Footer */
+
+footer {
+    padding: 25px 20px;
+    text-align: center;
+    background: #111111;
+    border-top: 1px solid rgba(251, 146, 60, 0.15);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Animation */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    header h2 {
+        font-size: 22px;
+    }
+
+    header span {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 70px 20px;
+    }
+
+    .hero::before {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .technologies {
+        padding: 45px 5%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
