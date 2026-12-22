@@ -1,0 +1,80 @@
+name: CloudScale Local CI/CD
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: docker build -t cloudscale-final:v1 .
+
+      - name: Run Docker Container
+        run: docker run -d -p 8080:80 --name cloudscale-test cloudscale-final:v1
+
+      - name: Test Website
+        run: |
+          curl --retry 10 --retry-all-errors --retry-delay 3 --max-time 10 --fail http://127.0.0.1:8080/
+
+      - name: Test Health Endpoint
+        run: curl --fail http://127.0.0.1:8080/health
+
+      - name: Container Logs
+        if: failure()
+        run: docker logs cloudscale-test
+
+      - name: Stop Container
+        if: always()
+        run: docker rm -f cloudscale-test
+
+  deploy-to-kubernetes:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create Kubernetes Cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: cloudscale
+
+      - name: Build Docker Image
+        run: docker build -t cloudscale-final:v1 .
+
+      - name: Load Image into Kubernetes
+        run: kind load docker-image cloudscale-final:v1 --name cloudscale
+
+      - name: Deploy Application
+        run: |
+          kubectl apply -f k8s/deployment-local.yaml
+          kubectl apply -f k8s/service.yaml
+
+      - name: Verify Deployment
+        run: |
+          kubectl rollout status deployment/cloudscale-deployment --timeout=300s
+          kubectl get nodes
+          kubectl get pods
+          kubectl get services
+
+      - name: Test Kubernetes Application
+        run: |
+          kubectl port-forward service/cloudscale-service 8080:80 &
+          curl --retry 10 --retry-all-errors --retry-delay 3 --fail http://127.0.0.1:8080/
+          curl --fail http://127.0.0.1:8080/health
