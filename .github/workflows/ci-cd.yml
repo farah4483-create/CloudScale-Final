@@ -23,7 +23,13 @@ jobs:
         run: docker run -d -p 8080:80 --name cloudscale-test cloudscale-final:test
 
       - name: Test Website
-        run: curl --retry 10 --retry-connrefused --retry-delay 2 --fail http://localhost:8080/
+        run: |
+          sleep 10
+          curl --retry 10 --retry-all-errors --retry-delay 3 --max-time 10 --fail http://127.0.0.1:8080/
+
+      - name: Container Logs
+        if: failure()
+        run: docker logs cloudscale-test
 
       - name: Test Health Endpoint
         run: curl --fail http://localhost:8080/health
