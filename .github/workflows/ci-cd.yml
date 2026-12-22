@@ -32,7 +32,7 @@ jobs:
         if: always()
         run: docker rm -f cloudscale-test
 
-        push-to-acr:
+  push-to-acr:
     needs: build-and-test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -55,7 +55,7 @@ jobs:
           docker build -t "$IMAGE" .
           docker push "$IMAGE"
 
-            deploy-to-aks:
+  deploy-to-aks:
     needs: push-to-acr
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
